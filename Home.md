@@ -1,0 +1,126 @@
+# Testes Unitários na OO1
+
+## Paradigmas de Linguagens de Programação
+* Vitor Maciel - vmf
+* Denini Silva - dgs
+
+
+## Objectivo do Projeto:
+* Implementar testes unitários na linguagem orientada a objetos 1
+
+1. Assertions
+> assert equals, true, false, raises (talvez?)
+
+2. Test Fixtures
+> Setup e TearDown
+
+3. Test Case
+> Unidade/método que realiza um teste
+
+4. Test Runner
+> Orquestra a execução dos testes
+
+## BNF ATUAL
+```
+Programa ::= Comando
+
+Comando ::= Atribuicao
+
+    | ComandoDeclaracao
+
+    | While
+
+    | IfThenElse
+
+    | IO
+
+    | Comando ";" Comando
+
+    | Skip
+
+    | ChamadaProcedimento
+
+Skip ::=
+
+Atribuicao ::= Id ":=" Expressao
+
+Expressao ::= Valor | ExpUnaria | ExpBinaria | Id
+
+Valor ::= ValorConcreto
+
+ValorConcreto ::= ValorInteiro | ValorBooleano | ValorString
+
+ExpUnaria ::= "-" Expressao | "not" Expressao | "length" Expressao
+
+ExpBinaria ::= Expressao "+" Expressao
+
+    | Expressao "-" Expressao
+
+    | Expressao "and" Expressao
+
+    | Expressao "or" Expressao
+
+    | Expressao "==" Expressao
+
+    | Expressao "++" Expressao
+
+ComandoDeclaracao :: = "{" Declaracao ";" Comando "}"
+
+Declaracao ::= DeclaracaoVariavel
+
+    | DeclaracaoProcedimento
+
+    | DeclaracaoComposta
+
+DeclaracaoVariavel ::= "var" Id "=" Expressao 
+
+DeclaracaoComposta ::= Declaracao "," Declaracao
+
+DeclaracaoProcedimento ::= "proc" Id "(" [ ListaDeclaracaoParametro ] ")" "{" Comando "}"
+
+ListaDeclaracaoParametro ::= Tipo Id | Tipo Id "," ListaDeclaracaoParametro
+
+Tipo ::= "string" | "int" | "boolean"
+
+While ::= "while" Expressao "do" Comando
+
+IfThenElse ::= "if" Expressao "then" Comando "else" Comando
+
+IO ::= "write" "(" Expressao ")" | "read" "(" Id ")"
+
+ChamadaProcedimento ::= "call" Id "(" [ ListaExpressao ] ")" 
+
+ListaExpressao ::= Expressao | Expressao, ListaExpressao
+
+```
+## NOVA BNF
+
+```
+TODO
+```
+
+### Features novas
+#### Palavras chaves:
+```
+"test" -> Declara uma função de teste
+"before_test" -> Declara uma função que roda toda vez antes de rodar o teste 
+"after_test" -> Declara uma função que roda toda vez após o teste
+"assert_true" -> Asserção
+"assert_false" -> Asserção
+"assert_equals" -> Asserção
+```
+### Sintaxe:
+```
+test testA(){
+    a := 10
+    b := 5
+    assert_true(a, b)
+}
+
+TODO
+```
+
+## Exemplos:
+```
+TODO
+```
