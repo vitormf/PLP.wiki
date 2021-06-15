@@ -103,11 +103,11 @@ TODO
 #### Palavras chaves:
 ```
 "test" -> Declara uma função de teste
-"before_test" -> Declara uma função que roda toda vez antes de rodar o teste 
-"after_test" -> Declara uma função que roda toda vez após o teste
-"assert_true" -> Asserção
-"assert_false" -> Asserção
-"assert_equals" -> Asserção
+"test_setup" -> Declara uma função que é executada antes cada teste 
+"test_teardown" -> Declara uma função que é executada antes de cada teste
+"assert_true" -> Asserção unária positiva de valor booleano
+"assert_false" -> Asserção unária negativa de valor booleano
+"assert_equals" -> Asserção binária de demais valores
 ```
 ### Sintaxe:
 ```
