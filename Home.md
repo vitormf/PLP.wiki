@@ -114,7 +114,7 @@ TODO
 test testA(){
     a := 10
     b := 5
-    assert_true(a, b)
+    assert_equals(a, b)
 }
 
 TODO
