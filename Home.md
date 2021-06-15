@@ -104,7 +104,7 @@ TODO
 ```
 "test" -> Declara uma função de teste
 "test_setup" -> Declara uma função que é executada antes cada teste 
-"test_teardown" -> Declara uma função que é executada antes de cada teste
+"test_teardown" -> Declara uma função que é executada após cada teste
 "assert_true" -> Asserção unária positiva de valor booleano
 "assert_false" -> Asserção unária negativa de valor booleano
 "assert_equals" -> Asserção binária de demais valores
