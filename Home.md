@@ -6,16 +6,16 @@
 
 
 ## Objectivo do Projeto:
-* Implementar testes unitários na linguagem orientada a objetos 1
+* Implementar testes unitários na linguagem imperativa 2
 
 1. Assertions
-> assert equals, true, false, raises (talvez?)
+> assert equals, true, false
 
 2. Test Fixtures
 > Setup e TearDown
 
 3. Test Case
-> Unidade/método que realiza um teste
+> Unidade/função que realiza um teste
 
 4. Test Runner
 > Orquestra a execução dos testes
