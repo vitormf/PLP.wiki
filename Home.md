@@ -99,12 +99,62 @@ ListaExpressao ::= Expressao | Expressao, ListaExpressao
 TODO
 ```
 
+## DIFF BNF
+```
+Declaracao ::= DeclaracaoVariavel
+
+    | DeclaracaoProcedimento
+
+    | DeclaracaoComposta
+
+    | DeclaracaoTestes
+
+ 
+DeclaracaoTestes ::=  DeclaracaoTeste
+
+    |DeclaracaoTesteSetup
+
+    | DeclaracaoTesteBefore
+
+    | DeclaracaoTesteAfter
+
+
+DeclaracaoTeste ::= "test" Id "(" ")" "{" ComandoTest "}"
+
+DeclaracaoTesteSetup ::= "test_setup" Id "(" ")" "{" Comando "}"
+
+DeclaracaoTesteBefore ::= "test_before" Id "(" ")" "{" Comando "}"
+
+DeclaracaoTesteAfter ::= "test_after" Id "(" ")" "{" Comando "}"
+
+ComandoTest ::= Comando 
+
+    | Assercao
+
+Assercao ::= AssertTrue
+
+    | AssertFalse
+
+    | AssertEquals
+
+    | Assercao ";" Assercao
+
+AssertTrue ::=  "assert_true" "(" Expressao ")" ";"
+
+AssertFalse ::=  "assert_false" "(" Expressao ")" ";"
+
+AssertEquals ::=  "assert_equals" "(" Expressao "," Expressao ")" ";"
+
+
+```
+
 ### Features novas
 #### Palavras chaves:
 ```
 "test" -> Declara uma função de teste
 "test_setup" -> Declara uma função que é executada antes cada teste 
-"test_teardown" -> Declara uma função que é executada após cada teste
+"test_before" ->Declara uma função que é executada antes de cada teste
+"test_after" -> Declara uma função que é executada após cada teste
 "assert_true" -> Asserção unária positiva de valor booleano
 "assert_false" -> Asserção unária negativa de valor booleano
 "assert_equals" -> Asserção binária de demais valores
