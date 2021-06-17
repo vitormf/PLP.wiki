@@ -112,7 +112,7 @@ Declaracao ::= DeclaracaoVariavel
  
 DeclaracaoTestes ::=  DeclaracaoTeste
 
-    |DeclaracaoTesteSetup
+    | DeclaracaoTesteSetup
 
     | DeclaracaoTesteBefore
 
@@ -121,11 +121,11 @@ DeclaracaoTestes ::=  DeclaracaoTeste
 
 DeclaracaoTeste ::= "test" Id "(" ")" "{" ComandoTest "}"
 
-DeclaracaoTesteSetup ::= "test_setup" Id "(" ")" "{" Comando "}"
+DeclaracaoTesteSetup ::= "test_setup" "(" ")" "{" Comando "}"
 
-DeclaracaoTesteBefore ::= "test_before" Id "(" ")" "{" Comando "}"
+DeclaracaoTesteBefore ::= "test_before" "(" ")" "{" Comando "}"
 
-DeclaracaoTesteAfter ::= "test_after" Id "(" ")" "{" Comando "}"
+DeclaracaoTesteAfter ::= "test_after" "(" ")" "{" Comando "}"
 
 ComandoTest ::= Comando 
 
