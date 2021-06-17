@@ -101,25 +101,34 @@ TODO
 
 ## DIFF BNF
 ```
-Declaracao ::= DeclaracaoVariavel
+Comando ::= Atribuicao
 
-    | DeclaracaoProcedimento
+    | ComandoDeclaracao
 
-    | DeclaracaoComposta
+    | While
 
-    | DeclaracaoTestes
+    | IfThenElse
 
- 
-DeclaracaoTestes ::=  DeclaracaoTeste
+    | IO
 
-    | DeclaracaoTesteSetup
+    | Comando ";" Comando
 
-    | DeclaracaoTesteBefore
+    | Skip
 
-    | DeclaracaoTesteAfter
+    | ChamadaProcedimento
+
+    | ChamadaTeste
+
+    | Assercao
 
 
-DeclaracaoTeste ::= "test" Id "(" ")" "{" ComandoTest "}"
+ComandoDeclaracao :: = "{" Declaracao [ "," DeclaracaoTestes] ";" Comando "}"
+
+DeclaracaoTestes ::= [DeclaracaoTesteSetup] [DeclaracaoTesteBefore] DeclaracaoTeste [DeclaracaoTesteAfter]
+
+DeclaracaoTeste ::= DecTest | DecTestComposto
+
+DecTestComposto ::= DecTest | DecTestComposto
 
 DeclaracaoTesteSetup ::= "test_setup" "(" ")" "{" Comando "}"
 
@@ -127,9 +136,6 @@ DeclaracaoTesteBefore ::= "test_before" "(" ")" "{" Comando "}"
 
 DeclaracaoTesteAfter ::= "test_after" "(" ")" "{" Comando "}"
 
-ComandoTest ::= Comando 
-
-    | Assercao
 
 Assercao ::= AssertTrue
 
@@ -137,14 +143,13 @@ Assercao ::= AssertTrue
 
     | AssertEquals
 
-    | Assercao ";" Assercao
+AssertTrue ::=  "assert_true" "(" Expressao ")"
 
-AssertTrue ::=  "assert_true" "(" Expressao ")" ";"
+AssertFalse ::=  "assert_false" "(" Expressao ")"
 
-AssertFalse ::=  "assert_false" "(" Expressao ")" ";"
+AssertEquals ::=  "assert_equals" "(" Expressao "," Expressao ")"
 
-AssertEquals ::=  "assert_equals" "(" Expressao "," Expressao ")" ";"
-
+ChamadaTeste ::= "run" Id "(" ")"
 
 ```
 
