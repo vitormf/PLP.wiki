@@ -1,4 +1,4 @@
-# Testes Unitários na OO1
+# Testes Unitários na LI2
 
 ## Paradigmas de Linguagens de Programação
 * Vitor Maciel - vmf
@@ -166,16 +166,37 @@ ChamadaTeste ::= "run" Id "(" ")"
 ```
 ### Sintaxe:
 ```
+test_setup(){
+   write("comecando os testes")
+}
+test_before(){
+    a := 0
+    b := 0
+}
+
 test testA(){
+    a := 10
+    b := 10
+    assert_equals(a, b)
+}
+
+test testB(){
     a := 10
     b := 5
     assert_equals(a, b)
 }
 
-TODO
-```
 
-## Exemplos:
+test_after(){
+    write(a);
+}
+
 ```
-TODO
+Output:
+```
+comecando os testes
+.F
+testA -> FAILED: assertion error, expecting "10,10" but was "10, 5"
+
+1 of 2 tests fail
 ```
