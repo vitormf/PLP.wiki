@@ -118,7 +118,7 @@ Comando ::= Atribuicao
 
 ComandoDeclaracao :: = "{" Declaracao [ "," DeclaracaoTestes] ";" Comando "}"
 
-DeclaracaoTestes ::= [DeclaracaoTesteSetup] [DeclaracaoTesteBefore] DeclaracaoTeste [DeclaracaoTesteAfter]
+DeclaracaoTestes ::= [DeclaracaoTesteSetup] [DeclaracaoTesteSetup] DeclaracaoTeste [DeclaracaoTesteTearDown]
 
 DeclaracaoTeste ::= DecTest | DecTestComposto
 
@@ -126,7 +126,7 @@ DecTestComposto ::= DecTest | DecTestComposto
 
 DeclaracaoTesteSetup ::= "test_setup" "(" ")" "{" Comando "}"
 
-DeclaracaoTesteTeardown ::= "test_teardown" "(" ")" "{" Comando "}"
+DeclaracaoTesteTearDown ::= "test_teardown" "(" ")" "{" Comando "}"
 
 
 Assercao ::= AssertTrue
