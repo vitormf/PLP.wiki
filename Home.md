@@ -157,19 +157,19 @@ AssertEquals ::=  "assert" "(" Expressao "," Expressao ")"
 ```pascal
 {
   var a = 0,
-  var b = 0;
+  var b = 0,
 
   test_setup(){
      a := 1;
      b := 2;
-  }
+  },
 
   test testA(){
       a := a + a;
       b := b * b;
       assert(2, a);
       assert(4, b);
-  }
+  },
 
   test testB(){
       a := a + b;
@@ -177,12 +177,12 @@ AssertEquals ::=  "assert" "(" Expressao "," Expressao ")"
       assert_true(a == 3);
       assert_false(b == 3);
       assert(a, b); // failure
-  }
+  },
 
   test_teardown(){
       a := 0;
       b := 0;
-  }
+  };
 }
 ```
 Output:
