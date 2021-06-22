@@ -91,15 +91,9 @@ IO ::= "write" "(" Expressao ")" | "read" "(" Id ")"
 ChamadaProcedimento ::= "call" Id "(" [ ListaExpressao ] ")" 
 
 ListaExpressao ::= Expressao | Expressao, ListaExpressao
-
-```
-## NOVA BNF
-
-```
-TODO
 ```
 
-## DIFF BNF
+## NOVAS FEATURES BNF
 ```
 Comando ::= Atribuicao
 
@@ -165,32 +159,32 @@ ChamadaTeste ::= "run" Id "(" ")"
 "assert_equals" -> Asserção binária de demais valores
 ```
 ### Sintaxe:
-```
-test_setup(){
-   write("comecando os testes")
-}
-test_before(){
-    a := 0
-    b := 0
-}
+```pascal
+{
+  test_setup(){
+     write("comecando os testes")
+  }
+  test_before(){
+      a := 0
+      b := 0
+  }
 
-test testA(){
-    a := 10
-    b := 10
-    assert_equals(a, b)
+  test testA(){
+      a := 10
+      b := 10
+      assert_equals(a, b)
+  }
+
+  test testB(){
+      a := 10
+      b := 5
+      assert_equals(a, b)
+  }
+
+  test_after(){
+      write(a);
+  }
 }
-
-test testB(){
-    a := 10
-    b := 5
-    assert_equals(a, b)
-}
-
-
-test_after(){
-    write(a);
-}
-
 ```
 Output:
 ```
