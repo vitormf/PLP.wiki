@@ -126,9 +126,7 @@ DecTestComposto ::= DecTest | DecTestComposto
 
 DeclaracaoTesteSetup ::= "test_setup" "(" ")" "{" Comando "}"
 
-DeclaracaoTesteBefore ::= "test_before" "(" ")" "{" Comando "}"
-
-DeclaracaoTesteAfter ::= "test_after" "(" ")" "{" Comando "}"
+DeclaracaoTesteTeardown ::= "test_teardown" "(" ")" "{" Comando "}"
 
 
 Assercao ::= AssertTrue
@@ -141,9 +139,7 @@ AssertTrue ::=  "assert_true" "(" Expressao ")"
 
 AssertFalse ::=  "assert_false" "(" Expressao ")"
 
-AssertEquals ::=  "assert_equals" "(" Expressao "," Expressao ")"
-
-ChamadaTeste ::= "run" Id "(" ")"
+AssertEquals ::=  "assert" "(" Expressao "," Expressao ")"
 
 ```
 
@@ -152,8 +148,7 @@ ChamadaTeste ::= "run" Id "(" ")"
 ```
 "test" -> Declara uma função de teste
 "test_setup" -> Declara uma função que é executada antes cada teste 
-"test_before" ->Declara uma função que é executada antes de cada teste
-"test_after" -> Declara uma função que é executada após cada teste
+"test_teardown" -> Declara uma função que é executada após cada teste
 "assert_true" -> Asserção unária positiva de valor booleano
 "assert_false" -> Asserção unária negativa de valor booleano
 "assert_equals" -> Asserção binária de demais valores
@@ -161,28 +156,32 @@ ChamadaTeste ::= "run" Id "(" ")"
 ### Sintaxe:
 ```pascal
 {
+  var a = 0,
+  var b = 0;
+
   test_setup(){
-     write("comecando os testes")
-  }
-  test_before(){
-      a := 0
-      b := 0
+     a := 1;
+     b := 2;
   }
 
   test testA(){
-      a := 10
-      b := 10
-      assert_equals(a, b)
+      a := a + a;
+      b := b * b;
+      assert(2, a);
+      assert(4, b);
   }
 
   test testB(){
-      a := 10
-      b := 5
-      assert_equals(a, b)
+      a := a + b;
+      b := a * b;
+      assert_true(a == 3);
+      assert_false(b == 3);
+      assert(a, b); // failure
   }
 
-  test_after(){
-      write(a);
+  test_teardown(){
+      a := 0;
+      b := 0;
   }
 }
 ```
@@ -190,7 +189,7 @@ Output:
 ```
 comecando os testes
 .F
-testA -> FAILED: assertion error, expecting "10,10" but was "10, 5"
+testB -> FAILED: assertion error, expecting "3" but was "2"
 
 1 of 2 tests fail
 ```
