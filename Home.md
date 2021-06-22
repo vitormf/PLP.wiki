@@ -118,11 +118,13 @@ Comando ::= Atribuicao
 
 ComandoDeclaracao :: = "{" Declaracao [ "," DeclaracaoTestes] ";" Comando "}"
 
-DeclaracaoTestes ::= [DeclaracaoTesteSetup] [DeclaracaoTesteSetup] DeclaracaoTeste [DeclaracaoTesteTearDown]
+DeclaracaoTestes ::= [DeclaracaoTesteSetup] DeclaracaoTeste [DeclaracaoTesteTearDown]
 
 DeclaracaoTeste ::= DecTest | DecTestComposto
 
 DecTestComposto ::= DecTest | DecTestComposto
+
+DecTest ::= "test" ID "(" ")" "{" Comando "}"
 
 DeclaracaoTesteSetup ::= "test_setup" "(" ")" "{" Comando "}"
 
