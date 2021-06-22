@@ -151,7 +151,7 @@ AssertEquals ::=  "assert" "(" Expressao "," Expressao ")"
 "test_teardown" -> Declara uma função que é executada após cada teste
 "assert_true" -> Asserção unária positiva de valor booleano
 "assert_false" -> Asserção unária negativa de valor booleano
-"assert_equals" -> Asserção binária de demais valores
+"assert" -> Asserção binária de demais valores
 ```
 ### Sintaxe:
 ```pascal
