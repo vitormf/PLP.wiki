@@ -26,7 +26,7 @@
 6. Test Runner
 > Coleta status das execuções e gera report
 
-# BNF Atual
+# BNF OO1
 ```
 Programa ::= "{" DecClasse ";" Comando "}"
 
