@@ -99,22 +99,25 @@ TipoPrimitivo ::= "string" | "int" | "boolean"
 
 [Programa](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/Programa.java) ::= "{" [DecClasse](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecClasse.java) ";" [DecTestSuite](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecTesteSuite.java) ";" [Comando](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/comando/Comando.java) "}"
 
-DecTestSuite ::= DecTestSuiteAtomica | DecTestSuiteComposta
+DecTestSuite ::= [DecTestSuiteAtomica](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecTesteSuiteSimples.java) | [DecTestSuiteComposta](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecTesteSuiteComposta.java)
 
-DecTestSuiteComposta ::= DecTestSuiteAtomica "," DecTestSuite
+DecTestSuiteComposta ::= [DecTestSuiteAtomica](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecTesteSuiteSimples.java) "," [DecTestSuite](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecTesteSuite.java)
 
-DecTestSuiteAtomica ::= "suite" Id "{" DecVariavel ";" DecTeste "}"
-                        | "suite" Id "{" DecVariavel ";" DeclaracaoTesteSetup ";" DecTeste "}"
-                        | "suite" Id "{" DecVariavel ";" DeclaracaoTesteTearDown ";" DecTeste "}"
-                        | "suite" Id "{" DecVariavel ";" DeclaracaoTesteSetup ";" DeclaracaoTesteTearDown ";" DecTeste "}"
+DecTestSuiteAtomica ::= "suite" Id "{" DecVariavel ";" DecTeste "}"  
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;
+| "suite" Id "{" DecVariavel ";" DeclaracaoTesteSetup ";" DecTeste "}"  
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;
+| "suite" Id "{" DecVariavel ";" DeclaracaoTesteTearDown ";" DecTeste "}"  
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;
+| "suite" Id "{" DecVariavel ";" [DeclaracaoTesteSetup](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTesteSetup.java) ";" [DeclaracaoTesteTearDown](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTesteTearDown.java) ";" [DecTeste](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTeste.java) "}"
 
 DeclaracaoTesteSetup ::= "setup" "(" ")" "{" Comando "}"
 
 DeclaracaoTesteTearDown ::= "teardown" "(" ")" "{" Comando "}"
 
-DecTest ::= DecTestAtomica | DecTestComposta
+DecTest ::= [DecTestAtomica](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTesteSimples.java) | [DecTestComposta](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTesteComposta.java)
 
-DecTestComposta ::= DecTestAtomica "," DecTest
+DecTestComposta ::= [DecTestAtomica](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTesteSimples.java) "," [DecTest](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTeste.java)
 
 DecTestAtomica ::= "test" ID "(" ")" "{" Comando "}"
 
@@ -127,9 +130,9 @@ Comando ::= Atribuicao
             | Skip
             | New
             | ChamadaMetodo
-            | Assert
-            | AssertTrue
-            | AssertFalse
+            | [Assert](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/comando/ChamadaAssert.java)
+            | [AssertTrue](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/comando/ChamadaAssertTrue.java)
+            | [AssertFalse](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/comando/ChamadaAssertFalse.java)
 
 Assert ::=  "assert" "(" Expressao "," Expressao ")"
 
