@@ -23,77 +23,76 @@
 5. Test Runner
 > Orquestra a execução dos testes
 
-## BNF ATUAL
+# BNF Atual
 ```
-Programa ::= Comando
+Programa ::= "{" DecClasse ";" Comando "}"
 
 Comando ::= Atribuicao
-
-    | ComandoDeclaracao
-
-    | While
-
-    | IfThenElse
-
-    | IO
-
-    | Comando ";" Comando
-
-    | Skip
-
-    | ChamadaProcedimento
+            | ComDeclaracao
+            | While
+            | IfThenElse
+            | IO
+            | Comando ";" Comando
+            | Skip
+            | New
+            | ChamadaMetodo
 
 Skip ::=
 
-Atribuicao ::= Id ":=" Expressao
+ComDeclaracao :: = "{" DecVariavel ";" Comando"}"
 
-Expressao ::= Valor | ExpUnaria | ExpBinaria | Id
+While ::= "while" Expressao do" "{" Comando"}"
+
+IfThenElse ::= "if" Expressao "then" "{" Comando"}"
+                | "if" Expressao "then" "{" Comando"}" "else" "{" Comando"}"
+
+
+ChamadaMetodo ::= Expressao "." Id "(" ListaExpressao ")" | Expressao "." Id "("")"
+
+ListaExpressao ::= Expressao | Expressao "," ListaExpressao
+
+New ::= LeftExpression ":=" "new" Id
+
+Atribuicao ::= LeftExpression ":=" Expressao
+
+IO ::= "write" "(" Expressao ")" | "read" "(" Id ")"
+
+Expressao ::= Valor | ExpUnaria | ExpBinaria | LeftExpression | this
 
 Valor ::= ValorConcreto
 
-ValorConcreto ::= ValorInteiro | ValorBooleano | ValorString
+ValorConcreto ::= ValorInteiro | ValorBooleano | ValorString | ValorNull
 
 ExpUnaria ::= "-" Expressao | "not" Expressao | "length" Expressao
 
 ExpBinaria ::= Expressao "+" Expressao
+                | Expressao "-" Expressao
+                | Expressao "and" Expressao
+                | Expressao "or" Expressao
+                | Expressao "==" Expressao
+                | Expressao "++" Expressao
 
-    | Expressao "-" Expressao
+LeftExpression ::= Id | AcessoAtributo
 
-    | Expressao "and" Expressao
+AcessoAtributo ::= LeftExpression.Id | this.Id
 
-    | Expressao "or" Expressao
+DecClasse ::= "classe" Id "{" DecVariavel ";" DecProcedimento "}"
+                | DecClasse "," DecClasse
 
-    | Expressao "==" Expressao
+DecVariavel ::= Tipo Id "=" Expressao
+                | DecVariavel "," DecVariavel
+                | Tipo Id ":=" "new" Id
 
-    | Expressao "++" Expressao
-
-ComandoDeclaracao :: = "{" Declaracao ";" Comando "}"
-
-Declaracao ::= DeclaracaoVariavel
-
-    | DeclaracaoProcedimento
-
-    | DeclaracaoComposta
-
-DeclaracaoVariavel ::= "var" Id "=" Expressao 
-
-DeclaracaoComposta ::= Declaracao "," Declaracao
-
-DeclaracaoProcedimento ::= "proc" Id "(" [ ListaDeclaracaoParametro ] ")" "{" Comando "}"
+DecProcedimento ::= "proc" Id "(" ListaDeclaracaoParametro ")" "{" Comando "}"
+                    | DecProcedimento "," DecProcedimento
 
 ListaDeclaracaoParametro ::= Tipo Id | Tipo Id "," ListaDeclaracaoParametro
 
-Tipo ::= "string" | "int" | "boolean"
+Tipo ::= TipoClasse | TipoPrimitivo
 
-While ::= "while" Expressao "do" Comando
+TipoClasse ::= Id
 
-IfThenElse ::= "if" Expressao "then" Comando "else" Comando
-
-IO ::= "write" "(" Expressao ")" | "read" "(" Id ")"
-
-ChamadaProcedimento ::= "call" Id "(" [ ListaExpressao ] ")" 
-
-ListaExpressao ::= Expressao | Expressao, ListaExpressao
+TipoPrimitivo ::= "string" | "int" | "boolean"
 ```
 
 ## NOVAS FEATURES BNF
