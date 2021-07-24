@@ -20,8 +20,11 @@
 4. Test Case
 > Unidade/função que realiza um teste
 
-5. Test Runner
-> Orquestra a execução dos testes
+5. Test Suite Executor
+> Orquestra a execução das suítes de teste
+
+6. Test Runner
+> Coleta status das execuções e gera report
 
 # BNF Atual
 ```
