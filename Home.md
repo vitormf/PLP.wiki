@@ -1,4 +1,4 @@
-# Testes Unitários na LI2
+# Testes Unitários na OO1
 
 ## Paradigmas de Linguagens de Programação
 * Vitor Maciel - vmf
@@ -6,18 +6,21 @@
 
 
 ## Objectivo do Projeto:
-* Implementar testes unitários na linguagem imperativa 2
+* Implementar testes unitários na linguagem orientadas a objeto 1
 
 1. Assertions
 > assert equals, true, false
 
-2. Test Fixtures
-> Setup e TearDown
+2. Test Suite
+> Agrupa testes relacionados
 
-3. Test Case
+3. Test Fixtures
+> Setup e TearDown para cada suite
+
+4. Test Case
 > Unidade/função que realiza um teste
 
-4. Test Runner
+5. Test Runner
 > Orquestra a execução dos testes
 
 ## BNF ATUAL
