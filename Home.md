@@ -222,9 +222,11 @@ AssertEquals ::=  "assert" "(" Expressao "," Expressao ")"
 ```
 Output:
 ```
-comecando os testes
-.F
-testB -> FAILED: assertion error, expecting "3" but was "2"
-
-1 of 2 tests fail
+CalculadoraTeste.valorInicial(): sucesso
+CalculadoraTeste.setValor(): sucesso
+CalculadoraTeste.soma(): sucesso
+CalculadoraTeste.subtrai(): sucesso
+CalculadoraTeste.testeAssertTrue(): sucesso
+CalculadoraTeste.testeAssertFalse(): sucesso
+CalculadoraTeste.falhaEsperada(): FALHOU - Esperava "true" mas era "false"
 ```
