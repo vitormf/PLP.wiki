@@ -97,7 +97,7 @@ TipoPrimitivo ::= "string" | "int" | "boolean"
 
 ## NOVAS FEATURES BNF
 
-Programa ::= "{" DecClasse ";" DecTestSuite ";" Comando "}"
+[Programa](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/Programa.java) ::= "{" [DecClasse](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecClasse.java) ";" [DecTestSuite](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecTesteSuite.java) ";" [Comando](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/comando/Comando.java) "}"
 
 DecTestSuite ::= DecTestSuiteAtomica | DecTestSuiteComposta
 
