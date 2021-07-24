@@ -96,7 +96,7 @@ TipoPrimitivo ::= "string" | "int" | "boolean"
 ```
 
 ## NOVAS FEATURES BNF
-```
+
 Programa ::= "{" DecClasse ";" DecTestSuite ";" Comando "}"
 
 DecTestSuite ::= DecTestSuiteAtomica | DecTestSuiteComposta
@@ -137,7 +137,6 @@ AssertTrue ::=  "assertTrue" "(" Expressao ")"
 
 AssertFalse ::=  "assertFalse" "(" Expressao ")"
 
-```
 
 ### Features novas
 #### Palavras chaves:
