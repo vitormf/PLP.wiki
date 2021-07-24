@@ -160,33 +160,64 @@ AssertEquals ::=  "assert" "(" Expressao "," Expressao ")"
 ### Sintaxe:
 ```pascal
 {
-  var a = 0,
-  var b = 0,
+    classe Calculadora {
+        int valor = 0;
+        proc setValor(int valor) {
+            this.valor := valor
+        },
+        proc soma(int valor) {
+            this.valor := this.valor + valor
+        },
+        proc subtrai(int valor) {
+            this.valor := this.valor - valor
+        },
+        proc print() {
+            write(this.valor)
+        }
+    };
 
-  test_setup(){
-     a := 1;
-     b := 2;
-  },
+    suite CalculadoraTeste {
+        Calculadora calc := new Calculadora;
+        setup() {
+            this.calc := new Calculadora;
+            assert(0, ((this).calc).valor)
+        },
+        teardown() {
+            this.calc := null;
+            assert(null, this.calc)
+        },
+        test valorInicial() {
+            assert(0, ((this).calc).valor)
+        },
+        test setValor() {
+            (this).calc.setValor(1);
+            assert(1, ((this).calc).valor)
+        },
+        test soma() {
+            (this).calc.setValor(3);
+            (this).calc.soma(2);
+            assert(5, ((this).calc).valor)
+        },
+        test subtrai() {
+            (this).calc.setValor(10);
+            (this).calc.subtrai(4);
+            assert(6, ((this).calc).valor)
+        },
+        test testeAssertTrue() {
+            assertTrue(10 == 6+4)
+        },
+        test testeAssertFalse() {
+            assertFalse(10 == 1)
+        },
+        test falhaEsperada() {
+            assert(true, false)
+        }
+    };
 
-  test testA(){
-      a := a + a;
-      b := b * b;
-      assert(2, a);
-      assert(4, b);
-  },
-
-  test testB(){
-      a := a + b;
-      b := a * b;
-      assert_true(a == 3);
-      assert_false(b == 3);
-      assert(a, b); // failure
-  },
-
-  test_teardown(){
-      a := 0;
-      b := 0;
-  };
+    {
+        Calculadora c := new Calculadora;
+        c.print()
+    }
 }
 ```
 Output:
