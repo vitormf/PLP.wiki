@@ -97,53 +97,45 @@ TipoPrimitivo ::= "string" | "int" | "boolean"
 
 ## NOVAS FEATURES BNF
 ```
+Programa ::= "{" DecClasse ";" DecTestSuite ";" Comando "}"
+
+DecTestSuite ::= DecTestSuiteAtomica | DecTestSuiteComposta
+
+DecTestSuiteComposta ::= DecTestSuiteAtomica "," DecTestSuite
+
+DecTestSuiteAtomica ::= "suite" Id "{" DecVariavel ";" DecTeste "}"
+                        | "suite" Id "{" DecVariavel ";" DeclaracaoTesteSetup ";" DecTeste "}"
+                        | "suite" Id "{" DecVariavel ";" DeclaracaoTesteTearDown ";" DecTeste "}"
+                        | "suite" Id "{" DecVariavel ";" DeclaracaoTesteSetup ";" DeclaracaoTesteTearDown ";" DecTeste "}"
+
+DeclaracaoTesteSetup ::= "setup" "(" ")" "{" Comando "}"
+
+DeclaracaoTesteTearDown ::= "teardown" "(" ")" "{" Comando "}"
+
+DecTest ::= DecTestAtomica | DecTestComposta
+
+DecTestComposta ::= DecTestAtomica "," DecTest
+
+DecTestAtomica ::= "test" ID "(" ")" "{" Comando "}"
+
 Comando ::= Atribuicao
+            | ComDeclaracao
+            | While
+            | IfThenElse
+            | IO
+            | Comando ";" Comando
+            | Skip
+            | New
+            | ChamadaMetodo
+            | Assert
+            | AssertTrue
+            | AssertFalse
 
-    | ComandoDeclaracao
+Assert ::=  "assert" "(" Expressao "," Expressao ")"
 
-    | While
+AssertTrue ::=  "assertTrue" "(" Expressao ")"
 
-    | IfThenElse
-
-    | IO
-
-    | Comando ";" Comando
-
-    | Skip
-
-    | ChamadaProcedimento
-
-    | ChamadaTeste
-
-    | Assercao
-
-
-ComandoDeclaracao :: = "{" Declaracao [ "," DeclaracaoTestes] ";" Comando "}"
-
-DeclaracaoTestes ::= [DeclaracaoTesteSetup] DeclaracaoTeste [DeclaracaoTesteTearDown]
-
-DeclaracaoTeste ::= DecTest | DecTestComposto
-
-DecTestComposto ::= DecTest | DecTestComposto
-
-DecTest ::= "test" ID "(" ")" "{" Comando "}"
-
-DeclaracaoTesteSetup ::= "test_setup" "(" ")" "{" Comando "}"
-
-DeclaracaoTesteTearDown ::= "test_teardown" "(" ")" "{" Comando "}"
-
-
-Assercao ::= AssertTrue
-
-    | AssertFalse
-
-    | AssertEquals
-
-AssertTrue ::=  "assert_true" "(" Expressao ")"
-
-AssertFalse ::=  "assert_false" "(" Expressao ")"
-
-AssertEquals ::=  "assert" "(" Expressao "," Expressao ")"
+AssertFalse ::=  "assertFalse" "(" Expressao ")"
 
 ```
 
