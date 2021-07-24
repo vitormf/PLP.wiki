@@ -150,11 +150,12 @@ AssertEquals ::=  "assert" "(" Expressao "," Expressao ")"
 ### Features novas
 #### Palavras chaves:
 ```
+"suite" -> Declara um grupo de testes
 "test" -> Declara uma função de teste
-"test_setup" -> Declara uma função que é executada antes cada teste 
-"test_teardown" -> Declara uma função que é executada após cada teste
-"assert_true" -> Asserção unária positiva de valor booleano
-"assert_false" -> Asserção unária negativa de valor booleano
+"setup" -> Declara uma função que é executada antes de cada teste da suíte
+"teardown" -> Declara uma função que é executada após cada teste da suíte
+"assertTrue" -> Asserção unária positiva de valor booleano
+"assertFalse" -> Asserção unária negativa de valor booleano
 "assert" -> Asserção binária de demais valores
 ```
 ### Sintaxe:
