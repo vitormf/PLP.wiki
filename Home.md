@@ -1,12 +1,13 @@
-# Testes Unitários na OO1
+# Testes Unitários na LI & OO1
 
 ## Paradigmas de Linguagens de Programação
 * Vitor Maciel - vmf
 * Denini Silva - dgs
 
 
-## Objectivo do Projeto:
-* Implementar testes unitários na linguagem orientadas a objeto 1
+## Objetivo do Projeto:
+
+* Implementar testes unitários nas linguagens Imperativa 2 e Orientadas a Objeto 1
 
 1. Assertions
 > assert equals, true, false
@@ -26,7 +27,139 @@
 6. Test Runner
 > Coleta status das execuções e gera report
 
-# BNF OO1
+# LI2
+## BNF Atual LI2
+
+```
+Programa ::= Comando
+
+Comando ::= Atribuicao
+
+    | ComandoDeclaracao
+
+    | While
+
+    | IfThenElse
+
+    | IO
+
+    | Comando ";" Comando
+
+    | Skip
+
+    | ChamadaProcedimento
+
+Skip ::=
+
+Atribuicao ::= Id ":=" Expressao
+
+Expressao ::= Valor | ExpUnaria | ExpBinaria | Id
+
+Valor ::= ValorConcreto
+
+ValorConcreto ::= ValorInteiro | ValorBooleano | ValorString
+
+ExpUnaria ::= "-" Expressao | "not" Expressao | "length" Expressao
+
+ExpBinaria ::= Expressao "+" Expressao
+
+    | Expressao "-" Expressao
+
+    | Expressao "and" Expressao
+
+    | Expressao "or" Expressao
+
+    | Expressao "==" Expressao
+
+    | Expressao "++" Expressao
+
+ComandoDeclaracao :: = "{" Declaracao ";" Comando "}"
+
+Declaracao ::= DeclaracaoVariavel
+
+    | DeclaracaoProcedimento
+
+    | DeclaracaoComposta
+
+DeclaracaoVariavel ::= "var" Id "=" Expressao 
+
+DeclaracaoComposta ::= Declaracao "," Declaracao
+
+DeclaracaoProcedimento ::= "proc" Id "(" [ ListaDeclaracaoParametro ] ")" "{" Comando "}"
+
+ListaDeclaracaoParametro ::= Tipo Id | Tipo Id "," ListaDeclaracaoParametro
+
+Tipo ::= "string" | "int" | "boolean"
+
+While ::= "while" Expressao "do" Comando
+
+IfThenElse ::= "if" Expressao "then" Comando "else" Comando
+
+IO ::= "write" "(" Expressao ")" | "read" "(" Id ")"
+
+ChamadaProcedimento ::= "call" Id "(" [ ListaExpressao ] ")" 
+
+ListaExpressao ::= Expressao | Expressao, ListaExpressao
+```
+
+## Novas Features BNF LI2
+
+* [BNF LI2](https://github.com/vitormf/PLP/blob/li2-unit-test/Imperativa2/FONTES.md)
+
+## Palavras chaves LI2:
+
+```
+"test" -> Declara uma função de teste
+"test_setup" -> Declara uma função que é executada antes cada teste 
+"test_teardown" -> Declara uma função que é executada após cada teste
+"assert_true" -> Asserção unária positiva de valor booleano
+"assert_false" -> Asserção unária negativa de valor booleano
+"assert" -> Asserção binária de demais valores
+```
+
+## Sintaxe LI2
+```pascal
+{
+    var a = 0,
+    var b = 0,
+
+    test_setup() {
+        a := 1;
+        b := 2
+    },
+
+    test testA() {
+        a := a + a;
+        b := b + b;
+        assert(2, a);
+        assert(4, b)
+    },
+
+    test testB() {
+        a := a + b;
+        b := a - b;
+        assert_true(a == 3);
+        assert_false(b == 3);
+        assert(a, b) // failure
+    },
+
+    test_teardown() {
+        a := 0;
+        b := 0
+    };
+
+    skip
+}
+```
+## Output LI2
+```
+testA: sucesso
+testB: FALHOU - Esperava "3" mas era "1"
+```
+
+# OO1
+
+## BNF OO1
 ```
 Programa ::= "{" DecClasse ";" Comando "}"
 
@@ -98,54 +231,11 @@ TipoClasse ::= Id
 TipoPrimitivo ::= "string" | "int" | "boolean"
 ```
 
-## NOVAS FEATURES BNF
+## Novas Features BNF OO1
 
-[Programa](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/Programa.java) ::= "{" [DecClasse](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecClasse.java) ";" [DecTestSuite](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecTesteSuite.java) ";" [Comando](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/comando/Comando.java) "}"
+* [BNF OO1](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/FONTES.md)
 
-DecTestSuite ::= [DecTestSuiteAtomica](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecTesteSuiteSimples.java) | [DecTestSuiteComposta](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecTesteSuiteComposta.java)
-
-DecTestSuiteComposta ::= [DecTestSuiteAtomica](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecTesteSuiteSimples.java) "," [DecTestSuite](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/classe/DecTesteSuite.java)
-
-DecTestSuiteAtomica ::= "suite" Id "{" DecVariavel ";" DecTeste "}"  
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;
-| "suite" Id "{" DecVariavel ";" DeclaracaoTesteSetup ";" DecTeste "}"  
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;
-| "suite" Id "{" DecVariavel ";" DeclaracaoTesteTearDown ";" DecTeste "}"  
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;
-| "suite" Id "{" DecVariavel ";" [DeclaracaoTesteSetup](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTesteSetup.java) ";" [DeclaracaoTesteTearDown](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTesteTearDown.java) ";" [DecTeste](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTeste.java) "}"
-
-DeclaracaoTesteSetup ::= "setup" "(" ")" "{" Comando "}"
-
-DeclaracaoTesteTearDown ::= "teardown" "(" ")" "{" Comando "}"
-
-DecTest ::= [DecTestAtomica](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTesteSimples.java) | [DecTestComposta](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTesteComposta.java)
-
-DecTestComposta ::= [DecTestAtomica](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTesteSimples.java) "," [DecTest](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/declaracao/procedimento/DecTeste.java)
-
-DecTestAtomica ::= "test" ID "(" ")" "{" Comando "}"
-
-Comando ::= Atribuicao
-            | ComDeclaracao
-            | While
-            | IfThenElse
-            | IO
-            | Comando ";" Comando
-            | Skip
-            | New
-            | ChamadaMetodo
-            | [Assert](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/comando/ChamadaAssert.java)
-            | [AssertTrue](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/comando/ChamadaAssertTrue.java)
-            | [AssertFalse](https://github.com/vitormf/PLP/blob/oo1-unit-test/Objetos1/src/loo1/plp/orientadaObjetos1/comando/ChamadaAssertFalse.java)
-
-Assert ::=  "assert" "(" Expressao "," Expressao ")"
-
-AssertTrue ::=  "assertTrue" "(" Expressao ")"
-
-AssertFalse ::=  "assertFalse" "(" Expressao ")"
-
-
-### Features novas
-#### Palavras chaves:
+## Palavras chaves OO1:
 ```
 "suite" -> Declara um grupo de testes
 "test" -> Declara uma função de teste
@@ -155,7 +245,8 @@ AssertFalse ::=  "assertFalse" "(" Expressao ")"
 "assertFalse" -> Asserção unária negativa de valor booleano
 "assert" -> Asserção binária de demais valores
 ```
-### Sintaxe:
+
+## Sintaxe OO1:
 ```pascal
 {
     classe Calculadora {
@@ -218,7 +309,8 @@ AssertFalse ::=  "assertFalse" "(" Expressao ")"
     }
 }
 ```
-Output:
+
+## Output OO1:
 ```
 CalculadoraTeste.valorInicial(): sucesso
 CalculadoraTeste.setValor(): sucesso
