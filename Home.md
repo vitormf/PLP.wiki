@@ -1,5 +1,9 @@
 # Testes Unitários na LI & OO1
 
+Apresentação:
+- https://docs.google.com/presentation/d/1q7rAxmcumyO6z9XwrNCZaes_YEZStUjAZwAlgji0xbw/edit?usp=sharing
+- Compartilhado apenas com emails do CIn
+
 ## Paradigmas de Linguagens de Programação
 * Vitor Maciel - vmf
 * Denini Silva - dgs
